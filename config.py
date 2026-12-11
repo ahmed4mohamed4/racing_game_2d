@@ -20,3 +20,25 @@ PLAYER_BRAKE = 180
 PLAYER_FRICTION = 45
 PLAYER_STEER_SPEED = 300
 PLAYER_BOTTOM_MARGIN = 40
+
+ENEMY_IMAGES = [
+    "assets/images/PNG/Cars/car_blue_1.png",
+    "assets/images/PNG/Cars/car_green_1.png",
+    "assets/images/PNG/Cars/car_yellow_1.png",
+    "assets/images/PNG/Cars/car_black_1.png",
+]
+ENEMY_MIN_SPEED = 90
+ENEMY_MAX_SPEED = 150
+ENEMY_MIN_SPAWN_TIME = 1.2
+ENEMY_MAX_SPAWN_TIME = 2.2
+ENEMY_MIN_GAP = 210
+
+COIN_IMAGE = "assets/images/PNG/Pickups/coin.png"
+COIN_VALUES = [1, 5, 10]
+COIN_MIN_SPEED = 45
+COIN_MIN_SPAWN_TIME = 0.7
+COIN_MAX_SPAWN_TIME = 1.5
+COIN_MIN_GAP = 180
+COIN_ENEMY_GAP = 170
+COIN_MAX_ON_SCREEN = 5
+WALLET_FILE = "wallet.json"
