@@ -33,8 +33,8 @@ class Coin:
 # This class creates and collects coins.
 class CoinField:
     # This starts with no coins.
-    def __init__(self, image):
-        self.image = image
+    def __init__(self, images):
+        self.images = images
         self.coins = []
         self.spawn_timer = 0
         self.spawn_delay = self.get_spawn_delay()
@@ -75,7 +75,7 @@ class CoinField:
 
         lane_number, coin_x = random.choice(open_lanes)
         value = random.choice(config.COIN_VALUES)
-        coin = Coin(self.image, coin_x, -32, value, lane_number)
+        coin = Coin(self.images[value], coin_x, -32, value, lane_number)
         self.coins.append(coin)
 
     # This moves coins and adds new coins over time.

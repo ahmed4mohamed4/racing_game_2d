@@ -29,13 +29,16 @@ class Game:
         self.enemy_images = []
         for image_path in config.ENEMY_IMAGES:
             self.enemy_images.append(self.assets.load_image(image_path))
-        self.coin_image = self.assets.load_image(config.COIN_IMAGE)
+        self.coin_images = {}
+        for value, image_path in config.COIN_IMAGES.items():
+            self.coin_images[value] = self.assets.load_image(image_path)
+        self.coin_image = self.coin_images[10]
         self.coin_icon = pygame.transform.scale(self.coin_image, (28, 28))
 
         self.road = Road(self.screen, road_image)
         self.player = Player(self.screen, self.player_image)
         self.traffic = Traffic(self.enemy_images)
-        self.coin_field = CoinField(self.coin_image)
+        self.coin_field = CoinField(self.coin_images)
         self.wallet = Wallet(config.WALLET_FILE)
         self.race_coins = 0
         self.wallet_added = False
@@ -83,7 +86,7 @@ class Game:
     def restart_game(self):
         self.player = Player(self.screen, self.player_image)
         self.traffic = Traffic(self.enemy_images)
-        self.coin_field = CoinField(self.coin_image)
+        self.coin_field = CoinField(self.coin_images)
         self.race_coins = 0
         self.wallet_added = False
         self.collect_message = ""

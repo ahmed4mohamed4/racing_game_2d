@@ -33,7 +33,11 @@ ENEMY_MIN_SPAWN_TIME = 1.2
 ENEMY_MAX_SPAWN_TIME = 2.2
 ENEMY_MIN_GAP = 210
 
-COIN_IMAGE = "assets/images/PNG/Pickups/coin.png"
+COIN_IMAGES = {
+    1: "assets/images/PNG/Pickups/coin_bronze.png",
+    5: "assets/images/PNG/Pickups/coin_silver.png",
+    10: "assets/images/PNG/Pickups/coin_gold.png",
+}
 COIN_VALUES = [1, 5, 10]
 COIN_MIN_SPEED = 45
 COIN_MIN_SPAWN_TIME = 0.7
