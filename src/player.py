@@ -16,6 +16,15 @@ class Player:
         self.speed = 0.0
         self.fuel = config.FUEL_MAX
         self.boost_timer = 0
+        self.set_level(1)
+
+    # This sets the player speed for the level.
+    def set_level(self, level):
+        level = max(1, level)
+        self.max_speed = min(
+            config.PLAYER_SPEED_CAP,
+            config.PLAYER_MAX_SPEED + (level - 1) * config.PLAYER_SPEED_STEP,
+        )
 
     # This moves the car to fit a new window size.
     def resize(self, screen, road_x, road_width, road_margin):
@@ -29,11 +38,11 @@ class Player:
     # This reads keys and changes the car speed and position.
     def update(self, keys, delta_time, road_x, road_width, road_margin):
         self.boost_timer = max(0, self.boost_timer - delta_time)
-        max_speed = config.PLAYER_MAX_SPEED
+        max_speed = self.max_speed
         if self.boost_timer > 0:
             max_speed = config.PLAYER_BOOST_MAX_SPEED
         else:
-            self.speed = min(self.speed, config.PLAYER_MAX_SPEED)
+            self.speed = min(self.speed, self.max_speed)
         if (keys[pygame.K_w] or keys[pygame.K_UP]) and self.fuel > 0:
             self.speed += config.PLAYER_ACCELERATION * delta_time
         elif keys[pygame.K_s] or keys[pygame.K_DOWN]:

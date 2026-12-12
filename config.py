@@ -7,15 +7,44 @@ WINDOW_TITLE = "Racing Game 2D"
 
 MENU = "MENU"
 PLAYING = "PLAYING"
+COUNTDOWN = "COUNTDOWN"
+RACING = "RACING"
+RACE_FINISHED = "RACE_FINISHED"
 PAUSED = "PAUSED"
 GAME_OVER = "GAME_OVER"
 
 ROAD_WIDTH = 640
 ROAD_EDGE_MARGIN = 8
 ROAD_TILE = "assets/images/Levels/Summer_road (64 x 64).png"
-PLAYER_IMAGE = "assets/images/PNG/Cars/car_red_1.png"
+PLAYER_IMAGE = "assets/images/PNG/Cars/car_orange_1.png"
+RIVAL_IMAGE = "assets/images/PNG/Cars/car_blue_1.png"
+
+CAR_OPTIONS = [
+    {"id": "orange", "name": "Orange Car", "image": PLAYER_IMAGE, "price": 0},
+    {"id": "blue", "name": "Blue Car", "image": "assets/images/PNG/Cars/car_blue_1.png", "price": 500},
+    {"id": "red", "name": "Red Car", "image": "assets/images/PNG/Cars/car_red_1.png", "price": 1000},
+    {"id": "purple", "name": "Purple Car", "image": "assets/images/PNG/Cars/car_purple_1.png", "price": 1500},
+    {"id": "green", "name": "Green Car", "image": "assets/images/PNG/Cars/car_green_1.png", "price": 2000},
+]
+
+TRACK_OPTIONS = [
+    {"id": "green_valley", "name": "Green Valley", "description": "Trees, rocks, and signs"},
+    {"id": "city_rush", "name": "City Rush", "description": "Buildings and lights"},
+    {"id": "desert_highway", "name": "Desert Highway", "description": "Sand, cactus, and rocks"},
+]
+
+DEFAULT_CAR_ID = "orange"
+DEFAULT_TRACK_ID = "green_valley"
+SCENERY_IMAGES = {
+    "tree": "assets/images/PNG/Objects/tree_large.png",
+    "rock": "assets/images/PNG/Objects/rock1.png",
+    "sign": "assets/images/PNG/Scenery/road_sign.png",
+    "building": "assets/images/PNG/Scenery/building_small.png",
+}
 
 PLAYER_MAX_SPEED = 260
+PLAYER_SPEED_STEP = 5
+PLAYER_SPEED_CAP = 275
 PLAYER_ACCELERATION = 110
 PLAYER_BRAKE = 180
 PLAYER_FRICTION = 45
@@ -60,6 +89,19 @@ PLAYER_BOOST_MAX_SPEED = 286
 LIGHTNING_BOOST_SIZE = 32
 LEVEL_FINISH_LINE_DISTANCE = 1500
 LEVEL_COMPLETE_TIME = 1.5
+RACE_COUNTDOWN_TIME = 3.0
+RACE_RESULT_TIME = 4.0
+RACE_VIEW_SCALE = 0.25
+RACE_START_LINE_DISTANCE = 80
+FINISH_LINE_VISIBLE_PROGRESS = 0.9
+RIVAL_BASE_SPEED = 250
+RIVAL_SPEED_STEP = 5
+RIVAL_SPEED_CAP = 270
+RIVAL_SPEED_RANDOMNESS = 5
+RIVAL_ACCELERATION = 65
+RIVAL_SAFE_GAP = 230
+RIVAL_LANE_CHANGE_SPEED = 500
+RIVAL_SPEED_CHANGE_TIME = 2.5
 
 COIN_IMAGES = {
     1: "assets/images/PNG/Pickups/coin_bronze.png",
