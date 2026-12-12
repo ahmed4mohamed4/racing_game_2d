@@ -11,7 +11,7 @@ import config
 class Coin:
     # This sets the coin image, value, and place.
     def __init__(self, image, x, y, value, lane):
-        self.image = pygame.transform.scale(image, (32, 32))
+        self.image = pygame.transform.scale(image, (config.COIN_SIZE, config.COIN_SIZE))
         self.x = x
         self.y = y
         self.value = value
@@ -46,26 +46,26 @@ class CoinField:
     # This keeps coins in their lanes after a resize.
     def resize(self, road, traffic):
         lanes = traffic.get_lanes(road)
-        car_width = traffic.images[0].get_width() * 0.75
+        car_width = traffic.images[0].get_width() * config.CAR_SCALE
         for coin in self.coins:
             coin.x = lanes[coin.lane] + (car_width - coin.image.get_width()) / 2
 
     # This adds a coin to a clear lane.
     def spawn_coin(self, road, traffic):
         lanes = traffic.get_lanes(road)
-        coin_width = 32
+        coin_width = config.COIN_SIZE
         open_lanes = []
 
         # This keeps coins away from cars and other coins.
         for lane_number, car_x in enumerate(lanes):
-            coin_x = car_x + (traffic.images[0].get_width() * 0.75 - coin_width) / 2
+            coin_x = car_x + (traffic.images[0].get_width() * config.CAR_SCALE - coin_width) / 2
             lane_is_clear = True
             for enemy in traffic.enemies:
                 enemy_center = enemy.y + enemy.image.get_height() / 2
                 if enemy.lane == lane_number and abs(enemy_center + 16) < config.COIN_ENEMY_GAP:
                     lane_is_clear = False
             for coin in self.coins:
-                if coin.lane == lane_number and -config.COIN_MIN_GAP - 32 < coin.y < config.COIN_MIN_GAP:
+                if coin.lane == lane_number and -config.COIN_MIN_GAP - coin_width < coin.y < config.COIN_MIN_GAP:
                     lane_is_clear = False
             if lane_is_clear:
                 open_lanes.append((lane_number, coin_x))
@@ -75,7 +75,7 @@ class CoinField:
 
         lane_number, coin_x = random.choice(open_lanes)
         value = random.choice(config.COIN_VALUES)
-        coin = Coin(self.images[value], coin_x, -32, value, lane_number)
+        coin = Coin(self.images[value], coin_x, -config.COIN_SIZE, value, lane_number)
         self.coins.append(coin)
 
     # This moves coins and adds new coins over time.

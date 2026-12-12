@@ -1,13 +1,14 @@
 """Control one enemy car."""
 
 import pygame
+import config
 
 
 # This class moves and draws one enemy car.
 class EnemyCar:
     # This sets the enemy image and lane.
     def __init__(self, image, x, y, speed, lane):
-        self.image = pygame.transform.scale_by(image, 0.75)
+        self.image = pygame.transform.scale_by(image, config.CAR_SCALE)
         self.x = x
         self.y = y
         self.speed = speed

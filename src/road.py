@@ -1,5 +1,7 @@
 """Draw the moving road."""
 
+import math
+
 import pygame
 
 import config
@@ -14,6 +16,7 @@ class Road:
         self.image = None
         self.x = 0
         self.width = 0
+        self.edge_margin = 0
         self.offset = 0
         self.resize(screen)
 
@@ -23,6 +26,9 @@ class Road:
         screen_width = screen.get_width()
         self.width = min(config.ROAD_WIDTH, screen_width)
         self.image = pygame.transform.scale(self.source_image, (self.width, self.width))
+        self.edge_margin = math.ceil(
+            self.width * config.ROAD_EDGE_MARGIN / self.source_image.get_width()
+        )
         self.x = (screen_width - self.width) // 2
         self.offset %= self.image.get_height()
 
